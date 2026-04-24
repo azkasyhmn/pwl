@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BukuController;
 use Illuminate\Support\Facades\Route;
 // use App/Http/Controllers/HalloController;
 
@@ -19,5 +20,11 @@ Route::get('/kontak', function () {
 Route::get('/produk', function () {
     return view('pages.produk');
 });
+
+Route::get('/buku', [BukuController::class, 'index'])->name('buku');
+
+Route::get('/create', [BukuController::class, 'create'])->name('form-create');
+
+Route::post('/store', [BukuController::class, 'store'])->name('store');
 
 
